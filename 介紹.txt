@@ -6,6 +6,3 @@
 
 打開：https://ethanliu137.github.io/track-your-expenses/
 （用 iPhone 的 Safari 打開 → 分享 → 加入主畫面）
-
-付款後跳通知提醒記帳：
-https://github.com/ethanliu137/track-your-expenses/blob/main/NOTIFY.md
