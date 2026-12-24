@@ -83,7 +83,7 @@ body{padding-bottom:calc(56px + var(--sb))}body.an header{position:relative}body
 #mph{position:absolute;top:calc(60px + var(--st));right:var(--g);width:min(340px,calc(100vw - 2*var(--g)))}#mph:empty{display:none}#cal .mp{margin:4px 0 14px}
 .pie{display:block;width:min(100%,320px);margin:4px auto 18px}.pie g[data-p]{cursor:pointer;transition:transform .25s,opacity .25s;-webkit-tap-highlight-color:transparent}.pie g.on{transform:translate(var(--x),var(--y))}.pie g.dim{opacity:.3}@media(hover:hover){.pie g[data-p]:not(.on):hover{opacity:.8}}.lg{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);text-align:left;font-weight:400;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.lg:hover{background:#101316;color:#fff}.lg[aria-expanded=true]{font-weight:600}.lg i{width:12px;height:12px}
 .it{padding:4px 0 10px 22px;border-bottom:1px solid var(--line)}.it button{display:flex;justify-content:space-between;gap:12px;width:100%;border:0;padding:0;text-align:left;font-weight:400;color:#d5dae0;font-variant-numeric:tabular-nums}.it button:hover{background:none;color:#fff;text-decoration:underline}.it p{font-size:14px;color:var(--mute)}
-.link h3{margin-top:18px;font-size:16px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);margin-top:36px}
+.link a{color:var(--sky);display:inline-block;padding:6px 0}.link h3{margin-top:18px;font-size:16px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);margin-top:36px}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 .link ol{padding-left:1.3em;margin:14px 0}.link li{padding:5px 0}.link code{display:block;background:#1c1f23;padding:10px 12px;margin-top:6px;font:15px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .link small{display:block;font-size:14px;color:var(--mute)}
@@ -121,7 +121,7 @@ label{display:block;font-size:14px;color:#c9ced4;margin-bottom:14px}label input,
 <details id="s-c"><summary>分類與顏色<span id="sc"></span></summary><div class="seg kd" role="group" aria-label="支出或收入分類"><button type="button" id="so">支出</button><button type="button" id="si">收入</button></div><p class="tip">點圓點可以換顏色。</p><div id="cl"></div>
 <form id="fc" class="add"><input id="nc" maxlength="12" autocomplete="off" placeholder="新分類名稱" aria-label="新分類名稱"><button>新增</button></form><button class="quiet" id="rst" style="padding:0" hidden>恢復星塵配色</button></details>
 <details id="s-n" class="link"><summary>付款時跳通知<span>選用</span></summary>
-<p class="tip">在 iPhone 的「捷徑」裡建立下面兩個自動化。之後每次付款，手機會跳出金額與店家，提醒你回來記一筆。</p>
+<p class="tip">在 iPhone 的「捷徑」裡建立下面兩個自動化。之後每次付款，手機會跳出金額與店家，提醒你回來記一筆。<a href="https://github.com/ethanliu137/track-your-expenses/blob/main/NOTIFY.md" target="_blank" rel="noopener">看完整步驟</a></p>
 <div><h3>Apple Pay，需要 iOS 17 以上</h3><ol>
 <li>捷徑 → 自動化 → 新增 → 選「交易」（有些版本叫「錢包」），勾選你的卡片，設為「立即執行」。</li>
 <li>加入「顯示通知」動作，內容如下，方括號處改插入變數。<code>花了 [捷徑輸入的金額]，[捷徑輸入的商家]，記得記帳</code></li></ol>
