@@ -117,7 +117,7 @@ header h1{white-space:nowrap}@media(max-width:380px){header{gap:4px}.mon .quiet{
 [data-sky=dusk]{--a:#060b15;--b:#15121a;--f:.5;--bar:#c4adb6}[data-sky=dusk] .earth{background-image:url(sky-dusk.webp)}
 @media(orientation:portrait){.hero{background:#04060a}#sky{display:none}.earth{inset:0;width:auto;aspect-ratio:auto;transform:none;-webkit-mask-image:none;mask-image:none;background:url(sky-night-p.webp) 60% 100%/cover}
 [data-sky=dawn] .earth{background-image:url(sky-dawn-p.webp);background-position-x:45%}[data-sky=day] .earth{background-image:url(sky-day-p.webp);background-position-x:50%}[data-sky=dusk] .earth{background-image:url(sky-dusk-p.webp)}}
-.act button{background:#0007}.act button:hover{background:#fff}#sky{opacity:var(--star,1)}.skp{display:grid;width:100%;grid-template-columns:repeat(5,1fr)}.skp button{padding:0;font-size:15px;min-width:0}
+.act button{background:#0007}.act button:hover{background:#fff}#sky{opacity:var(--star,1)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);margin-top:36px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 #bg{margin-top:52px;padding-top:32px;border-top:1px solid var(--line)}#bg h2{margin-bottom:18px}.bn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-variant-numeric:tabular-nums}.bn b{font-weight:600;font-size:20px}.bn .o{color:var(--out)}.bn .i{color:var(--in)}
 .bb{height:10px;margin:10px 0 28px;background:#1c1f23}.bb i{display:block;height:100%;background:var(--in);border-radius:0 3px 3px 0}.bb i.o{background:var(--out)}#bs{margin-bottom:14px;color:#d5dae0}
@@ -155,8 +155,8 @@ body.an::before,body.as::before{content:"";position:fixed;z-index:-1;inset:0;hei
 <label>日期<input id="ts" type="date" required></label><label>備註<input id="note" autocomplete="off" maxlength="200"></label>
 <div class="btns"><button>儲存</button><button type="button" class="quiet" data-x>取消</button><button type="button" class="quiet" id="del" style="color:var(--bad)">刪除</button></div></form></dialog>
 <dialog id="db"><h2>設定</h2>
-<details id="s-b"><summary>每月預算<span id="sb"></span></summary><form id="fb" class="add"><input id="bamt" inputmode="numeric" autocomplete="off" aria-label="每月預算（NT$）" placeholder="NT$"><button>儲存</button></form><p class="tip">固定支出也算在內。修改只影響這個月和之後。</p></details>
-<details id="s-d"><summary>首頁顯示<span id="sd"></span></summary><div id="dl"></div><p class="tip" style="margin-top:16px">星球背景</p><div class="seg skp" id="skp" role="group" aria-label="星球背景"><button type="button" data-k="">隨機</button><button type="button" data-k="dawn">清晨</button><button type="button" data-k="day">白天</button><button type="button" data-k="dusk">黃昏</button><button type="button" data-k="night">晚上</button></div><p class="tip">隨機：每次打開都會換一張。</p></details>
+<details id="s-b"><summary>每月預算<span id="sb"></span></summary><form id="fb" class="add"><input id="bamt" inputmode="numeric" autocomplete="off" aria-label="每月預算（NT$）" placeholder="NT$"><button>儲存</button></form></details>
+<details id="s-d"><summary>首頁顯示<span id="sd"></span></summary><div id="dl"></div></details>
 <details id="s-c"><summary>分類與顏色<span id="sc"></span></summary><div class="seg kd" role="group" aria-label="支出或收入分類"><button type="button" id="so">支出</button><button type="button" id="si">收入</button></div><p class="tip">點圓點可以換顏色。</p><div id="cl"></div>
 <form id="fc" class="add"><input id="nc" maxlength="12" autocomplete="off" placeholder="新分類名稱" aria-label="新分類名稱"><button>新增</button></form><button class="quiet" id="rst" style="padding:0" hidden>恢復星塵配色</button></details>
 <details id="s-y"><summary>電腦和手機同步<span id="z-sy">選用</span></summary>
@@ -164,9 +164,8 @@ body.an::before,body.as::before{content:"";position:fixed;z-index:-1;inset:0;hei
 <form id="z-fs"><p class="tip">不設定也能用，資料只存在這台裝置。設定後，帳目和資產會先加密，再存到你自己的 GitHub 私人儲存庫。</p>
 <label>私人儲存庫<input id="z-r" placeholder="帳號/名稱" autocapitalize="off" autocomplete="off" spellcheck="false"></label><label>GitHub 金鑰<input id="z-t" type="password" placeholder="github_pat_…" autocomplete="off"></label><label>加密密碼，至少 8 個字<input id="z-p" type="password" autocomplete="off"></label>
 <label class="sw" style="margin-bottom:12px"><span>顯示密碼</span><input type="checkbox" id="z-shw"></label><p class="tip">每台裝置要用同一組密碼。忘記就解不開雲端的資料。</p><p class="aerr" id="z-ge"></p><button id="z-gb">開始同步</button></form></details>
-<details id="s-k"><summary>備份與還原<span id="sk"></span></summary><p class="tip">換手機、刪掉 app 或清除瀏覽器資料前，請先備份。備份檔包含帳目和資產，沒有加密，請收好。</p>
-<div class="btns"><button id="bk">備份</button><button id="rs">還原</button></div><input type="file" id="rf" accept=".json,application/json" aria-label="選擇備份檔" hidden>
-<p class="tip" style="margin-top:12px">還原會補回缺少的紀錄，不會覆蓋手機上已有的。</p></details>
+<details id="s-k"><summary>備份與還原<span id="sk"></span></summary>
+<div class="btns"><button id="bk">備份</button><button id="rs">還原</button></div><input type="file" id="rf" accept=".json,application/json" aria-label="選擇備份檔" hidden></details>
 <div class="btns" style="margin-top:22px"><button data-x>完成</button></div></dialog>
 <dialog id="z-de" class="adlg"><form id="z-fe" novalidate><h2 id="z-et" style="margin-bottom:6px"></h2><p class="tip" id="z-eh" style="margin-bottom:16px"></p>
 <label>股票市值<span id="z-d-s"></span><input id="z-i-s" inputmode="decimal" autocomplete="off"></label><label>期貨權益<span id="z-d-f"></span><input id="z-i-f" inputmode="decimal" autocomplete="off"></label><label>現金<span id="z-d-c"></span><input id="z-i-c" inputmode="decimal" autocomplete="off"></label>
@@ -285,8 +284,7 @@ function cal(m,dim,day,D,I){if(rec!=='c'){$('cal').innerHTML='';return}
 $('cal').onclick=ev=>{const b=ev.target.closest('button');if(!b||!b.dataset.m&&!b.dataset.d)return;if(b.dataset.m){const n=+b.dataset.m;go(ym[0],ym[1]+n,mode==='d'?Math.min(sel,new Date(ym[0],ym[1]+n+1,0).getDate()):1);return}mode='d';go(ym[0],ym[1],+b.dataset.d)};
 for(const[i,fn]of[['rl',()=>{pick='';mem('rec','l');rec='l'}],['rc',()=>{mem('rec','c');rec='c'}],['wd',()=>{mem('wr','d');wr='d'}],['wm',()=>{mem('wr','m');wr='m'}],['cb',()=>{mem('cv','b');cv='b'}],['cp',()=>{mem('cv','p');cv='p'}]])$(i).onclick=()=>{fn();render()};
 /* 星空：固定亂數，每次開啟都是同一片天 */
-const SKY=['dawn','day','dusk','night'];let skr='',skh=0;const sbg=()=>{const k=mem('sky')||'',fix=SKY.includes(k);if(!fix&&!skr){const o=SKY.filter(x=>x!==mem('skyl'));mem('skyl',skr=o[Math.random()*o.length|0])}document.documentElement.dataset.sky=fix?k:skr;for(const b of $('skp').children)b.setAttribute('aria-pressed',b.dataset.k===(fix?k:''))};
-$('skp').onclick=e=>{const b=e.target.closest('button');if(b){mem('sky',b.dataset.k);skr='';sbg()}};sbg();document.addEventListener('visibilitychange',()=>{if(document.hidden)skh=Date.now();else if(skh&&Date.now()-skh>6e5){skr='';sbg()}}); /* 離開十分鐘以上再回來，也算重新打開 */
+const SKY=['dawn','day','dusk','night'];let skh=0;const sbg=()=>{const o=SKY.filter(x=>x!==mem('skyl')),v=o[Math.random()*o.length|0];mem('skyl',v);document.documentElement.dataset.sky=v};sbg();document.addEventListener('visibilitychange',()=>{if(document.hidden)skh=Date.now();else if(skh&&Date.now()-skh>6e5)sbg()}); /* 離開十分鐘以上再回來，也算重新打開 */
 let skyW=0;function sky(){const c=$('sky'),w=c.clientWidth,h=c.clientHeight;if(!w||w===skyW)return;skyW=w;const q=Math.min(2,devicePixelRatio||1);c.width=w*q;c.height=h*q;const g=c.getContext('2d');g.scale(q,q);let z=7;const R=()=>(z=(z*16807)%2147483647)/2147483647,G=()=>(R()+R()+R()-1.5)/1.5;
  const ax=w*.42,ay=h*.62,bx=w*1.02,by=-h*.06,dx=bx-ax,dy=by-ay,n=Math.hypot(dx,dy),wd=Math.min(150,w*.2),C=['#fff','#dbe9ff','#b9d6ff','#fff1dc'];
  for(let i=0;i<46;i++){const t=R()*1.3-.15,o=G()*wd*.7,x=ax+dx*t-dy/n*o,y=ay+dy*t+dx/n*o,r=40+R()*110,k=g.createRadialGradient(x,y,0,x,y,r);k.addColorStop(0,i%4?'rgba(70,120,205,.075)':'rgba(140,110,200,.06)');k.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=k;g.fillRect(x-r,y-r,2*r,2*r)}
@@ -349,7 +347,7 @@ const spent=()=>{const t={};for(const e of live())if(!isIn(e)&&e.ts>0){const d=n
  judge=(k,t)=>{const b=bf(k);return{k,b,v:t[k]||0,r:!b?'':t[k]==null?'n':t[k]<=b?'w':'l'}},
  back=(n,t)=>{const d=new Date();return judge(ymk(d.getFullYear(),d.getMonth()-n),t)},streak=t=>{let n=0;while(n<600&&back(n+1,t).r==='w')n++;return n},mz=k=>+k.slice(5)+' 月';
 function bwall(){const t=spent(),c=back(0,t),L=Array.from({length:12},(_,i)=>back(12-i,t)),w=L.filter(x=>x.r==='w').length,j=L.filter(x=>x.r==='w'||x.r==='l').length,s=streak(t),d=c.b-c.v;
- $('bw').innerHTML=(c.b?`<div class="bn"><span>這個月花了 <b>${n0(c.v)}</b> / ${n0(c.b)}</span><span class="${d<0?'o':'i'}">${d<0?'超過 '+n0(-d):'還剩 '+n0(d)}</span></div><div class="bb"><i class="${d<0?'o':''}" style="width:${Math.min(100,c.v/c.b*100)}%"></i></div>`:'<p style="margin-bottom:14px;color:#d5dae0">設定每月預算後，這裡會記錄每個月有沒有控制好。</p><button id="bset" style="margin-bottom:26px">設定預算</button>')
+ $('bw').innerHTML=(c.b?`<div class="bn"><span>這個月花了 <b>${n0(c.v)}</b> / ${n0(c.b)}</span><span class="${d<0?'o':'i'}">${d<0?'超過 '+n0(-d):'還剩 '+n0(d)}</span></div><div class="bb"><i class="${d<0?'o':''}" style="width:${Math.min(100,c.v/c.b*100)}%"></i></div>`:'<button id="bset" style="margin-bottom:26px">設定預算</button>')
  +(j?`<p id="bs">過去 12 個月達標 ${w} 次${s>1?`，目前連續 ${s} 個月`:''}</p>`:'')+(j||c.b?`<div class="bm">${L.map((x,i)=>{const a=x.b-x.v,[m,q]={w:['✓ 達標',a?'少 '+short(a):'剛剛好'],l:['超過','多 '+short(-a)],n:['—','沒有記帳'],'':['—','沒設預算']}[x.r];return`<button data-bm="${x.k}" class="${x.r==='w'||x.r==='l'?x.r:'n'}" aria-label="${x.k.slice(0,4)} 年 ${mz(x.k)}，${m}，${q}"><span>${!i||x.k.endsWith('-01')?x.k.slice(0,4)+'/'+ +x.k.slice(5):mz(x.k)}</span><b>${m}</b><small>${q}</small></button>`}).join('')}</div>`:'')}
 $('bw').onclick=ev=>{if(ev.target.id==='bset'){$('s-b').open=true;$('bud').click();$('bamt').focus();return}const b=ev.target.closest('[data-bm]');if(b){const[y,m]=b.dataset.bm.split('-').map(Number);mem('wr','m');wr='m';go(y,m-1,1);scrollTo(0,0)}};
 /* 結算的詞：每套是標題加一句話，每個月換下一套。{m} 月份、{v} 花費、{d} 差額、{s} 連續月數 */
