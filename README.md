@@ -63,3 +63,5 @@ Android 手機用 Chrome 打開網址，點右上角選單 →「加到主畫面
 ---
 
 字型 Barlow 採用 SIL Open Font License，見 [`fonts/OFL.txt`](fonts/OFL.txt)。
+
+星雲背景改自哈伯太空望遠鏡拍攝的「創生之柱」：NASA, ESA and the Hubble Heritage Team (STScI/AURA)。

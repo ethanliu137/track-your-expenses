@@ -128,6 +128,8 @@ header h1{white-space:nowrap}@media(max-width:380px){header{gap:4px}.mon .quiet{
 #dw .tx{position:absolute;z-index:2;inset:calc(var(--st) + 7vh) 0 auto;padding:0 24px;text-align:center;text-shadow:0 0 12px #000,0 0 4px #000}#dw h2{font-size:clamp(40px,11vw,76px);margin:0 0 14px}#dw .tx p{font-size:19px;font-variant-numeric:tabular-nums;color:#e6eaee}#dw .tx b{color:var(--in);font-weight:600}
 #dw .ok{position:absolute;z-index:3;left:50%;bottom:calc(36px + var(--sb));transform:translateX(-50%);min-width:160px;background:#000}#dw .ok:hover{background:#fff}
 @media(min-aspect-ratio:1/1){#dw .rk{left:auto;right:6vw;height:100%;transform:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}#dw .tx{inset:32% auto auto 0;width:52vw}#dw .ok{left:26vw;bottom:auto;top:66%}}
+/* 分析是黑洞、資產是星雲；固定不動，蓋一層黑讓字好讀 */
+body.an::before,body.as::before{content:"";position:fixed;z-index:-1;inset:0;height:100vh;height:100lvh;background:linear-gradient(#0009,#0009),url(bg-hole.webp) 50% 60%/cover #04060c}body.as::before{background:linear-gradient(#000a,#000a),url(bg-nebula.webp) 50% 40%/cover #0a1420}.ana,#as{--mute:#c6cbd1;--line:#ffffff33;text-shadow:0 0 6px #000a}
 </style></head><body>
 <header><h1>每日記帳</h1><div class="mon"><button class="quiet" id="prev" aria-label="往前">‹</button><button id="mon" class="pk" data-pk="h" aria-expanded="false"></button><button class="quiet" id="next" aria-label="往後">›</button></div><div id="mph"></div></header>
 <section class="hero"><canvas id="sky" aria-hidden="true"></canvas><div class="earth"></div>
@@ -218,9 +220,9 @@ function render(){now=new Date();const T=now.getDate();if(follow){ym=[now.getFul
  $('vd').classList.toggle('on',D);$('vm').classList.toggle('on',!D);$('vd').setAttribute('aria-pressed',D);$('vm').setAttribute('aria-pressed',!D);
  const N=byDay();$('mon').textContent=N?`${ym[1]+1} 月 ${sel} 日 ${wk(new Date(ym[0],ym[1],sel))}`:`${ym[0]} 年 ${ym[1]+1} 月`;$('next').disabled=N?today:cur;
  $('lead').textContent=(D?dayName:monName)+'支出';$('total').textContent=n0(D?ds:tot);$('sub').innerHTML=D?`${monName}支出 <b>−${n0(tot)}</b>`:cur?`本日支出 <b>−${n0(sum(m.filter(e=>dnum(e)===T)))}</b>`:'';
- $('inc').innerHTML=!ti?`${monName}還沒有收入`:`${D&&inn.length?`${dayName}收入 <b>+${n0(sum(inn))}</b>，`:''}${monName}收入 <b>+${n0(ti)}</b>，結餘 ${bal<0?'−':''}NT$${n0(Math.abs(bal))}`;
+ $('inc').innerHTML=!ti?'':`${D&&inn.length?`${dayName}收入 <b>+${n0(sum(inn))}</b>，`:''}${monName}收入 <b>+${n0(ti)}</b>，結餘 ${bal<0?'−':''}NT$${n0(Math.abs(bal))}`;
  io(ti,tot,monName);bwall();
- const bud=bf(ymk(ym[0],ym[1])),left=bud-tot;$('status').textContent=!DIALS.includes('left')?'':!bud?'到「設定」填每月預算，就能看到還能花多少。':left<0?`${monName}已超出預算 NT$${n0(-left)}`:`${monName}預算還剩 NT$${n0(left)}`;
+ const bud=bf(ymk(ym[0],ym[1])),left=bud-tot;$('status').textContent=!DIALS.includes('left')||!bud?'':left<0?`${monName}已超出預算 NT$${n0(-left)}`:`${monName}預算還剩 NT$${n0(left)}`;
  const used=bud?tot/bud:0;
  const ALL={used:()=>dial(used,bud?Math.round(used*100)+'%':'—','月預算已用',used>1),
   count:()=>dial(Math.min(1,view.length/(D?10:100)),view.length,D?'當日筆數':'當月筆數'),avg:()=>dial(day/dim,n0(tot/day),'日均支出')};
@@ -292,7 +294,7 @@ let skyW=0;function sky(){const c=$('sky'),w=c.clientWidth,h=c.clientHeight;if(!
  for(let i=0,N=w*h/620;i<N;i++)dot(R()*w,R()*h,.3+R()**4*1.1,.25+R()*.65);
  for(let i=0,N=n*2.1;i<N;i++){const t=R()*1.3-.15,o=G()*wd;dot(ax+dx*t-dy/n*o,ay+dy*t+dx/n*o,.25+R()**3*.8,.2+R()*.6)}
  for(let i=0;i<Math.max(9,w/70);i++){const x=R()*w,y=R()*h*.62;if(y<64||x<400&&x<w*.8&&y<350)continue;const r=6+R()*7,k=g.createRadialGradient(x,y,0,x,y,r);k.addColorStop(0,'rgba(170,210,255,.55)');k.addColorStop(1,'rgba(120,180,255,0)');g.globalAlpha=1;g.fillStyle=k;g.fillRect(x-r,y-r,2*r,2*r);dot(x,y,1.3+R()*.5,1)}}
-{const c=document.createElement('canvas');c.width=c.height=1000;const g=c.getContext('2d');let z=11;const R=()=>(z=(z*16807)%2147483647)/2147483647;for(let i=0;i<420;i++){g.globalAlpha=.12+R()*.4;g.fillStyle=R()<.3?'#a9ccff':'#fff';g.beginPath();g.arc(R()*1000,R()*1000,.5+R()**4*1.3,0,7);g.fill()}for(const x of document.querySelectorAll('.log,.io,.ana,#as'))x.style.background=`url(${c.toDataURL()}) 0 0/700px #000`}
+{const c=document.createElement('canvas');c.width=c.height=1000;const g=c.getContext('2d');let z=11;const R=()=>(z=(z*16807)%2147483647)/2147483647;for(let i=0;i<420;i++){g.globalAlpha=.12+R()*.4;g.fillStyle=R()<.3?'#a9ccff':'#fff';g.beginPath();g.arc(R()*1000,R()*1000,.5+R()**4*1.3,0,7);g.fill()}for(const x of document.querySelectorAll('.log,.io'))x.style.background=`url(${c.toDataURL()}) 0 0/700px #000`}
 function draw(dim){const s=$('chart').querySelector('svg'),w=s.clientWidth,h=s.clientHeight;if(!w||!h)return;const D=mode==='d',x0=Math.max(w*.05,16),x1=w-x0-8,yb=h-26,yt=34,last=pts.at(-1),max=(D?Math.max(...pts.map(p=>p[2])):last[1])*1.08||1,X=d=>D?x0+(x1-x0)*(d-.5)/dim:x0+(x1-x0)*d/dim,Y=v=>yb-(yb-yt)*v/max;geo={X,Y,dim,w};
  const bw=Math.min(22,(x1-x0)/dim-3);
  let mark='';if(D)mark=pts.slice(1).map(p=>{const x=X(p[0])-bw/2,t=Math.min(Y(p[2]),yb-3),r=Math.min(4,bw/2,yb-t),on=p[0]===sel;return p[2]||on?`<path d="M${x} ${yb}V${t+r}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}V${yb}Z" fill="${on?'#fff':'var(--bar,#8b98a5)'}"/>`:`<path d="M${x} ${yb}h${bw}" stroke="#ffffff70"/>`}).join('');
@@ -418,7 +420,7 @@ $('rf').onchange=async()=>{const f=$('rf').files[0];$('rf').value='';if(!f)retur
  load();chips();ticks();$('bamt').value=budget||'';const zn=X.restore(d.assets);X.changed();X.gen();toast(n||zn?`已還原 ${[n?n+' 筆帳目':'',zn?zn+' 個月的資產':''].filter(Boolean).join('、')}`:'沒有缺少的紀錄')};
 /* iPhone 上 Safari 和主畫面 app 的資料是分開的，所以先提醒安裝 */
 if(col&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches)$('msg').textContent='先按 Safari 的「分享」→「加入主畫面」，再從主畫面打開記帳。在這裡記的帳不會帶過去。';
-if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{const k=(await caches.keys()).find(x=>x.startsWith('daily-ledger-')),c=k&&await caches.open(k);if(c)for(const f of['party.webp',...SKY.map(x=>`sky-${x}${matchMedia('(orientation:portrait)').matches?'-p':''}.webp`)])if(!await c.match(f))await c.add(f)}).catch(()=>{}); /* 圖片先存起來，離線也看得到 */
+if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{const k=(await caches.keys()).find(x=>x.startsWith('daily-ledger-')),c=k&&await caches.open(k);if(c)for(const f of['party.webp','bg-hole.webp','bg-nebula.webp',...SKY.map(x=>`sky-${x}${matchMedia('(orientation:portrait)').matches?'-p':''}.webp`)])if(!await c.match(f))await c.add(f)}).catch(()=>{}); /* 圖片先存起來，離線也看得到 */
 /* 有新版就換上；正在填資料時，等離開畫面再換 */
 {let nv=false;const up=()=>{if(nv&&(document.hidden||!document.querySelector('dialog[open]')))location.reload()};navigator.serviceWorker?.addEventListener('message',e=>{if(e.data==='new-version'){nv=true;up()}});const ask=()=>navigator.serviceWorker?.ready.then(r=>r.active?.postMessage('check'));ask();document.addEventListener('visibilitychange',()=>{up();if(!document.hidden)ask()});document.addEventListener('close',up,true)}
 }
