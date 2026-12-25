@@ -55,7 +55,7 @@ dialog #toast{top:12px;bottom:auto}
 .add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-block:12px}
 .act{display:flex;flex-direction:column;gap:10px}
 .hud.none{grid-template-columns:minmax(0,1fr)}.hud.none .ds{display:none}.hud.none .act{flex-direction:row}.hud.none button{flex:0 1 180px}
-@media(max-width:640px){.hud{grid-template-columns:minmax(0,1fr)}.act{flex-direction:row}.act button{flex:1}}
+@media(max-width:640px){.hud{grid-template-columns:minmax(0,1fr)}.act{flex-direction:row}.act button{flex:1;padding:0 6px}}
 #msg{padding:12px var(--g);background:#fff;color:#000}#msg:empty{display:none}
 .io{padding:56px var(--g) 8px}#iom{color:var(--mute)}.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 26px}.nums p{font-size:15px;color:#c9ced4}.nums b{display:block;font-size:clamp(20px,5.8vw,44px);line-height:1.15;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}.nums .i b{color:var(--in)}.nums .o b{color:var(--out)}
 .nums p::after{content:"";display:block;height:6px;margin-top:10px;width:var(--w);min-width:2px;border-radius:0 3px 3px 0;background:#fff}.nums .i::after{background:var(--in)}.nums .o::after{background:var(--out)}
@@ -107,13 +107,14 @@ label{display:block;font-size:14px;color:#c9ced4;margin-bottom:14px}label input,
 .acmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.acmp button{text-align:left;padding:12px}.acmp span,.acmp b{display:block;font-variant-numeric:tabular-nums}.acmp span{font-size:14px}
 @media(max-width:640px){.acal{grid-template-columns:repeat(3,minmax(0,1fr))}.acal button{min-height:100px;padding:10px}.acal b{font-size:17px}.acal i{font-size:14px}.achips{grid-template-columns:repeat(2,minmax(0,1fr))}#z-ch{height:300px}#as table{font-size:14px}#as .seg button{padding:0 14px}}
 [hidden]{display:none!important}
+header h1{white-space:nowrap}@media(max-width:380px){header{gap:4px}.mon .quiet{width:40px}#mon{min-width:0;padding:0 6px}}@media(max-height:760px){#chart{min-height:160px}}
 .fxr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}.fxr:hover{background:#101316;color:#fff}.fxr b{font-weight:500;overflow-wrap:anywhere}.fxr i{font-style:normal;font-weight:500;color:var(--out);font-variant-numeric:tabular-nums}.fxr i.in{color:var(--in)}.fxr span{grid-column:1/-1;font-size:14px;color:var(--mute)}
 </style></head><body>
 <header><h1>每日記帳</h1><div class="mon"><button class="quiet" id="prev" aria-label="往前">‹</button><button id="mon" class="pk" data-pk="h" aria-expanded="false"></button><button class="quiet" id="next" aria-label="往後">›</button></div><div id="mph"></div></header>
 <section class="hero"><canvas id="sky" aria-hidden="true"></canvas><div class="earth"></div>
 <div class="top"><div id="rem" hidden><span id="remt"></span><button id="remb">登記</button><button id="remx" aria-label="這個月不再提醒">✕</button></div><div class="seg" role="group" aria-label="檢視"><button id="vd" aria-pressed="true">每日花費</button><button id="vm" aria-pressed="false">本月累積</button></div><p id="lead">本日支出</p><div class="big"><small>NT$</small><span id="total">0</span></div><p id="sub"></p><p id="inc"></p><p id="status"></p></div>
 <div id="chart"><svg role="img" aria-label="支出圖表"></svg><div id="tip"></div></div>
-<div class="hud"><div class="ds" id="ds"></div><div class="act"><button id="add">記一筆</button><button id="bud">設定</button></div></div></section>
+<div class="hud"><div class="ds" id="ds"></div><div class="act"><button id="add">記一筆</button><button id="fbt">固定收支</button><button id="bud">設定</button></div></div></section>
 <div id="msg" role="status"></div>
 <section class="io"><div class="hd"><h2>收支</h2><span id="iom"></span></div><div class="nums" id="ion"></div><div class="mons" id="iob"></div></section>
 <section class="log"><div><div class="hd"><h2>收支紀錄</h2><div class="seg" role="group" aria-label="紀錄顯示方式"><button id="rl">列表</button><button id="rc">日曆</button></div></div>
@@ -134,7 +135,6 @@ label{display:block;font-size:14px;color:#c9ced4;margin-bottom:14px}label input,
 <div class="btns"><button>儲存</button><button type="button" class="quiet" data-x>取消</button><button type="button" class="quiet" id="del" style="color:var(--bad)">刪除</button></div></form></dialog>
 <dialog id="db"><h2>設定</h2>
 <details id="s-b"><summary>每月預算<span id="sb"></span></summary><form id="fb" class="add"><input id="bamt" inputmode="numeric" autocomplete="off" aria-label="每月預算（NT$）" placeholder="NT$"><button>儲存</button></form></details>
-<details id="s-f"><summary>固定收支<span id="sf"></span></summary><p class="tip">薪水、房租、訂閱這類每月固定的錢，設定一次，到那天就自動記好。</p><div id="fl"></div><button id="fa" style="margin-top:12px">新增固定收支</button></details>
 <details id="s-d"><summary>首頁顯示<span id="sd"></span></summary><div id="dl"></div></details>
 <details id="s-c"><summary>分類與顏色<span id="sc"></span></summary><div class="seg kd" role="group" aria-label="支出或收入分類"><button type="button" id="so">支出</button><button type="button" id="si">收入</button></div><p class="tip">點圓點可以換顏色。</p><div id="cl"></div>
 <form id="fc" class="add"><input id="nc" maxlength="12" autocomplete="off" placeholder="新分類名稱" aria-label="新分類名稱"><button>新增</button></form><button class="quiet" id="rst" style="padding:0" hidden>恢復星塵配色</button></details>
@@ -151,6 +151,7 @@ label{display:block;font-size:14px;color:#c9ced4;margin-bottom:14px}label input,
 <label>股票市值<span id="z-d-s"></span><input id="z-i-s" inputmode="decimal" autocomplete="off"></label><label>期貨權益<span id="z-d-f"></span><input id="z-i-f" inputmode="decimal" autocomplete="off"></label><label>現金<span id="z-d-c"></span><input id="z-i-c" inputmode="decimal" autocomplete="off"></label>
 <div class="atot"><span>總合</span><b id="z-et2"></b></div><p class="aerr" id="z-ee"></p><div class="btns"><button>儲存</button><button type="button" class="quiet" data-x>取消</button><button type="button" class="quiet" id="z-del" style="color:var(--bad)">刪除</button></div></form></dialog>
 <dialog id="z-dc"><h2>要留哪一個？</h2><p class="tip" id="z-ch0"></p><div class="acmp" id="z-cmp"></div></dialog>
+<dialog id="df"><h2 style="margin-bottom:8px">固定收支</h2><p class="tip">薪水、房租、訂閱這類每月固定的錢，設定一次，到那天就自動記好。</p><div id="fl"></div><div class="btns" style="margin-top:18px"><button id="fa">新增</button><button class="quiet" data-x>完成</button></div></dialog>
 <dialog id="dx"><form id="fx"><h2 id="xt"></h2><div class="seg kd" role="group" aria-label="支出或收入"><button type="button" id="xo">支出</button><button type="button" id="xi">收入</button></div>
 <label>每月金額（NT$）<input id="x-amt" inputmode="decimal" autocomplete="off" required></label><label><span id="xls">支出項目</span><input id="x-shop" autocomplete="off" maxlength="80"></label>
 <div class="pair"><label>分類<select id="x-cat"></select></label><label><span id="xlp">付款方式</span><select id="x-src"></select></label></div>
@@ -307,7 +308,7 @@ const SL=()=>sk?INC:CATS,sv=a=>sk?{incats:a}:{cats:a};for(const[i,v]of[['so',fal
 const chips=()=>{for(const[i,b]of[['so',!sk],['si',sk]]){$(i).classList.toggle('on',b);$(i).setAttribute('aria-pressed',b)}$('cl').innerHTML=SL().map((c,i)=>`<div class="chip"><button class="dot" data-col="${i}" style="--c:${colorOf(c,sk)}" aria-expanded="${cpk===c}" aria-label="更換${esc(c)}的顏色"></button><span>${esc(c)}</span>${c==='其他'?'':`<button class="quiet" data-c="${i}" aria-label="刪除分類 ${esc(c)}">刪除</button>`}</div>${cpk===c?`<div class="sws">${PAL.map(([n,h])=>`<button data-h="${h}" class="${h===colorOf(c,sk)?'on':''}" style="--c:${h}" aria-label="${n}" title="${n}"></button>`).join('')}</div>`:''}`).join('');
  $('sk').textContent=mem('bkat')?'上次 '+mem('bkat'):'還沒備份過';rules();$('sb').textContent=budget?'NT$'+n0(budget):'未設定';$('sd').textContent=DIALS.length+' 項';$('rst').hidden=!Object.keys(COL).length;$('sc').textContent=CATS.length+INC.length+' 個'};
 $('rst').onclick=async()=>{const old=COL;if(await setts({hues:{}}))toast('已恢復星塵配色',()=>setts({hues:old}))};
-for(const k of['s-b','s-f','s-d','s-c','s-y','s-k']){$(k).open=mem(k)==='1';$(k).ontoggle=()=>mem(k,$(k).open?'1':'0')}
+for(const k of['s-b','s-d','s-c','s-y','s-k']){$(k).open=mem(k)==='1';$(k).ontoggle=()=>mem(k,$(k).open?'1':'0')}
 $('bud').onclick=()=>{$('bamt').value=budget||'';$('nc').value='';cpk='';sk=false;chips();ticks();$('db').showModal()};
 $('fb').onsubmit=async ev=>{ev.preventDefault();if(await setts({budget:num($('bamt').value)}))toast('已儲存預算')};
 $('fc').onsubmit=async ev=>{ev.preventDefault();const n=$('nc').value.trim();if(!n)return;if(SL().includes(n)){toast('已經有這個分類');return}if(await setts(sv([...SL().filter(c=>c!=='其他'),n,'其他'])))$('nc').value=''};
@@ -322,12 +323,12 @@ X.gen=()=>{if(!col||!FX.length)return 0;const t=new Date();let n=0;try{for(const
   const id=`f${f.id}-${a.getFullYear()}${p2(a.getMonth()+1)}`;if(localStorage.getItem(P+id)!=null)continue;put(id,{ts:w.getTime()+432e5,amt:f.amt,shop:f.shop,cat:f.cat,src:f.src,note:'',...(f.kind?{kind:'in'}:{}),fx:1,u:1});n++}}}catch{toast('手機的儲存空間已滿，固定收支沒有記到')}
  if(n){load();toast(`已自動記下 ${n} 筆固定收支`);X.changed?.()}return n};
 let xe=null,xk=false;const dayT=d=>d===31?'月底':d+' 日';
-const rules=()=>{$('sf').textContent=FX.length?FX.length+' 筆':'未設定';$('fl').innerHTML=[...FX].sort((a,b)=>a.day-b.day).map(f=>`<button class="fxr" data-f="${esc(f.id)}"><b>${esc(f.shop||f.cat)}</b><i${f.kind?' class="in"':''}>${f.kind?'+':'−'}${nf.format(f.amt)}</i><span>每月${f.day===31?'底':' '+f.day+' 日'}，${esc(f.cat)}，${esc(SRC[f.src])}${f.from>ymk(new Date().getFullYear(),new Date().getMonth())?`，${+f.from.slice(5)} 月開始`:''}</span></button>`).join('')};
+const rules=()=>{$('fl').innerHTML=[...FX].sort((a,b)=>a.day-b.day).map(f=>`<button class="fxr" data-f="${esc(f.id)}"><b>${esc(f.shop||f.cat)}</b><i${f.kind?' class="in"':''}>${f.kind?'+':'−'}${nf.format(f.amt)}</i><span>每月${f.day===31?'底':' '+f.day+' 日'}，${esc(f.cat)}，${esc(SRC[f.src])}${f.from>ymk(new Date().getFullYear(),new Date().getMonth())?`，${+f.from.slice(5)} 月開始`:''}</span></button>`).join('')};
 $('x-day').innerHTML=Array.from({length:31},(_,i)=>`<option value="${i+1}">${dayT(i+1)}</option>`).join('');
 const xkind=(v,c,p)=>{xk=v;for(const[i,b]of[['xo',!v],['xi',v]]){$(i).classList.toggle('on',b);$(i).setAttribute('aria-pressed',b)}$('xls').textContent=v?'收入項目':'支出項目';$('xlp').textContent=v?'收款方式':'付款方式';const L=v?INC:CATS;$('x-cat').innerHTML=(c&&!L.includes(c)?[...L,c]:L).map(x=>`<option>${esc(x)}</option>`).join('');$('x-cat').value=c||L[0];const S=v?['OT','BK','CA']:Object.keys(SRC);$('x-src').innerHTML=(p&&!S.includes(p)?[...S,p]:S).map(k=>`<option value="${k}">${SRC[k]}</option>`).join('');$('x-src').value=p||'BK'};
 const xnote=()=>{const d=+$('x-day').value,t=new Date(),past=d<=t.getDate();$('xn').textContent=xe?'修改只影響之後的月份，已經記下的不會變。':$('x-from').value===ymk(t.getFullYear(),t.getMonth())&&past?'這個月的日期已經到了，儲存後會馬上記一筆。':d>28&&d<31?'沒有這一天的月份，會記在月底。':''};
 const openX=f=>{xe=f||null;xt=false;xkind(!!f?.kind,f?.cat,f?.src);$('xt').textContent=f?'編輯固定收支':'新增固定收支';$('x-amt').value=f?f.amt:'';$('x-amt').setCustomValidity('');$('x-shop').value=f?f.shop:'';const t=new Date();$('x-day').value=f?f.day:t.getDate();const a=ymk(t.getFullYear(),t.getMonth()),b=ymk(t.getFullYear(),t.getMonth()+1);$('x-from').innerHTML=`<option value="${a}">這個月</option><option value="${b}">下個月</option>`;$('xfl').hidden=!!f;$('xd').hidden=!f;xnote();$('dx').showModal();if(!f)$('x-amt').focus()};
-$('fa').onclick=()=>openX();$('fl').onclick=ev=>{const b=ev.target.closest('[data-f]');if(b)openX(FX.find(f=>f.id===b.dataset.f))};$('xo').onclick=()=>xk&&xkind(false);$('xi').onclick=()=>xk||xkind(true);$('x-day').onchange=$('x-from').onchange=xnote;let xt=false;$('x-cat').onchange=()=>xt=true;$('x-shop').oninput=()=>{const v=$('x-shop').value.trim();if(xe||xt||!v)return;ek=xk;const g=guess(v);if(g!=='其他')$('x-cat').value=g};$('x-amt').oninput=()=>$('x-amt').setCustomValidity('');
+$('fbt').onclick=()=>{rules();$('df').showModal()};$('fa').onclick=()=>openX();$('fl').onclick=ev=>{const b=ev.target.closest('[data-f]');if(b)openX(FX.find(f=>f.id===b.dataset.f))};$('xo').onclick=()=>xk&&xkind(false);$('xi').onclick=()=>xk||xkind(true);$('x-day').onchange=$('x-from').onchange=xnote;let xt=false;$('x-cat').onchange=()=>xt=true;$('x-shop').oninput=()=>{const v=$('x-shop').value.trim();if(xe||xt||!v)return;ek=xk;const g=guess(v);if(g!=='其他')$('x-cat').value=g};$('x-amt').oninput=()=>$('x-amt').setCustomValidity('');
 $('fx').onsubmit=async ev=>{ev.preventDefault();const amt=num($('x-amt').value);if(!amt){$('x-amt').setCustomValidity('請輸入大於 0 的金額');$('x-amt').reportValidity();return}
  const f={id:xe?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,5),amt,shop:$('x-shop').value.trim(),cat:$('x-cat').value,src:$('x-src').value,day:+$('x-day').value,from:xe?.from||$('x-from').value,...(xk?{kind:'in'}:{})};
  if(await setts({fixed:xe?FX.map(x=>x.id===xe.id?f:x):[...FX,f]})){$('dx').close();if(!X.gen())toast('已儲存固定收支')}};
@@ -352,7 +353,7 @@ const BS='ledger-base',raws=()=>{const o={};for(let i=0;i<localStorage.length;i+
  fp=o=>{const t=JSON.stringify(Object.entries(o).sort((a,b)=>a[0]<b[0]?-1:1));let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return(a>>>0).toString(36)+(b>>>0).toString(36)},
  base=()=>{try{return JSON.parse(localStorage.getItem(BS))||{}}catch{return{}}},setBase=b=>localStorage.setItem(BS,JSON.stringify(b)),
  good=(id,b)=>/^[\w-]{1,60}$/.test(id)&&b&&typeof b==='object'&&!Array.isArray(b)&&(id==='_settings'||b.amt>0&&b.ts>0);
-X.led={merge(rm){const L=raws(),B=base();let ch=false;for(const[id,r]of Object.entries(rm)){if(!good(id,r))continue;const l=L[id],lh=l&&fp(l),rh=fp(r);if(l&&lh!==rh&&lh!==B[id]&&(rh===B[id]||(l.u||0)>=(r.u||0))){B[id]=rh;continue}if(lh!==rh){put(id,r);ch=true}B[id]=rh}setBase(B);if(ch){load();if($('db').open)chips()}},
+X.led={merge(rm){const L=raws(),B=base();let ch=false;for(const[id,r]of Object.entries(rm)){if(!good(id,r))continue;const l=L[id],lh=l&&fp(l),rh=fp(r);if(l&&lh!==rh&&lh!==B[id]&&(rh===B[id]||(l.u||0)>=(r.u||0))){B[id]=rh;continue}if(lh!==rh){put(id,r);ch=true}B[id]=rh}setBase(B);if(ch){load();chips()}},
  snap(rm){const L=raws(),o={};let n=0;for(const id in L)if(good(id,L[id])){o[id]=L[id];if(!rm[id]||fp(rm[id])!==fp(L[id]))n++}return{o:{...rm,...o},n}},
  done(o){const B=base();for(const id in o)B[id]=fp(o[id]);setBase(B)},reset(){localStorage.removeItem(BS)}};
 X.toast=toast;X.setPg=setPg;X.openS=()=>{$('s-y').open=true;$('bud').click()};
