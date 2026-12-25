@@ -427,7 +427,7 @@ $('rf').onchange=async()=>{const f=$('rf').files[0];$('rf').value='';if(!f)retur
  load();chips();ticks();$('bamt').value=budget||'';const zn=X.restore(d.assets);X.changed();X.gen();toast(n||zn?`已還原 ${[n?n+' 筆帳目':'',zn?zn+' 個月的資產':''].filter(Boolean).join('、')}`:'沒有缺少的紀錄')};
 /* iPhone 上 Safari 和主畫面 app 的資料是分開的，所以先提醒安裝 */
 if(col&&/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode:standalone)').matches)$('msg').textContent='先按 Safari 的「分享」→「加入主畫面」，再從主畫面打開記帳。在這裡記的帳不會帶過去。';
-if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').then(()=>navigator.serviceWorker.ready).then(async()=>{const k=(await caches.keys()).find(x=>x.startsWith('daily-ledger-')),c=k&&await caches.open(k);if(c&&!await c.match('ship.webp'))await c.add('ship.webp')}).catch(()=>{}); /* 飛船圖先存起來，離線也看得到 */
 /* 有新版就換上；正在填資料時，等離開畫面再換 */
 {let nv=false;const up=()=>{if(nv&&(document.hidden||!document.querySelector('dialog[open]')))location.reload()};navigator.serviceWorker?.addEventListener('message',e=>{if(e.data==='new-version'){nv=true;up()}});const ask=()=>navigator.serviceWorker?.ready.then(r=>r.active?.postMessage('check'));ask();document.addEventListener('visibilitychange',()=>{up();if(!document.hidden)ask()});document.addEventListener('close',up,true)}
 }
